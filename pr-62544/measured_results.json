@@ -1,0 +1,1102 @@
+{
+  "schema_version": 1,
+  "pr": "sgl-project/sglang#62544",
+  "issue": "sgl-project/sglang#51094",
+  "base_commit": "2afc2d555731b1acc7a320aac1ed046d6cd23b51",
+  "head_commit": "3bf12608ed92fb8b611264d6ec8bcbcb9c9204a0",
+  "tree_sha": "19dfcdcc524fb5b29ca6792bb6fd677e2b92f623",
+  "protocol": {
+    "latency": "Interleaved A1 -> B1 -> B2 -> A2, fresh subprocesses, 10 warmups + 30 replays x 5 seeds per round (10 seed medians/arm), CUDA Events",
+    "profiler": "torch.profiler (CPU+CUDA), median of 10 single-iteration captures at M=8 and M=32",
+    "bench_shape": {
+      "E": 16,
+      "H": 2048,
+      "I": 1024,
+      "rank": 16,
+      "top_k": 2,
+      "max_loras": 2,
+      "apply_router_weight_on_input": true
+    }
+  },
+  "summary": {
+    "measured_skus": [
+      "T4"
+    ],
+    "refused_skus": [
+      "A100",
+      "H100",
+      "G4"
+    ],
+    "failed_skus": [
+      "L4"
+    ],
+    "total_cu_drop": 1.08,
+    "account_span_before_cu": 2495.25,
+    "account_span_after_cu": 2493.89,
+    "account_span_drop_cu": 1.36
+  },
+  "skus": {
+    "T4": {
+      "status": "measured",
+      "rc": 0,
+      "cu": {
+        "before_cu": 2495.25,
+        "before_at_utc": "2026-12-28T17:18:49+00:00",
+        "after_cu": 2495.17,
+        "after_at_utc": "2026-12-28T17:26:37+00:00",
+        "drop_cu": 0.08
+      },
+      "meta": {
+        "gpu_name": "Tesla T4",
+        "cc": [
+          7,
+          5
+        ],
+        "sm": "sm_75",
+        "vram_gib": 14.56,
+        "driver": "580.82.07",
+        "torch": "2.14.1+cu130",
+        "triton": "3.8.0",
+        "cuda": "13.0",
+        "python": "3.13.18",
+        "sgl_kernel_mode": "python_wrapper_no_common_ops"
+      },
+      "order": "A1->B1->B2->A2",
+      "unit_test_ok": true,
+      "accuracy": {
+        "before": {
+          "cases": {
+            "fp16": {
+              "unit_topk2_in_def": {
+                "max_abs": 0.234486,
+                "mismatched": 127,
+                "total": 128,
+                "pct": 99.22,
+                "tol": 0.002,
+                "pass": false
+              },
+              "unit_topk2_in_virt": {
+                "max_abs": 0.234486,
+                "mismatched": 127,
+                "total": 128,
+                "pct": 99.22,
+                "tol": 0.002,
+                "pass": false
+              },
+              "ctrl_topk2_out_def": {
+                "max_abs": 0.000556,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "ctrl_topk2_out_virt": {
+                "max_abs": 0.000556,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "topk1_in_def": {
+                "max_abs": 0.123915,
+                "mismatched": 123,
+                "total": 128,
+                "pct": 96.09,
+                "tol": 0.002,
+                "pass": false
+              },
+              "topk1_in_virt": {
+                "max_abs": 0.123915,
+                "mismatched": 123,
+                "total": 128,
+                "pct": 96.09,
+                "tol": 0.002,
+                "pass": false
+              },
+              "mixed_in_def": {
+                "max_abs": 0.213934,
+                "mismatched": 124,
+                "total": 192,
+                "pct": 64.58,
+                "tol": 0.002,
+                "pass": false,
+                "base_tok_max_abs": 0.000144
+              },
+              "mixed_in_virt": {
+                "max_abs": 0.213934,
+                "mismatched": 124,
+                "total": 192,
+                "pct": 64.58,
+                "tol": 0.002,
+                "pass": false,
+                "base_tok_max_abs": 0.000144
+              }
+            }
+          },
+          "marlin_guard": {
+            "raised_not_implemented": false,
+            "msg": ""
+          }
+        },
+        "after": {
+          "cases": {
+            "fp16": {
+              "unit_topk2_in_def": {
+                "max_abs": 0.000355,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "unit_topk2_in_virt": {
+                "max_abs": 0.000355,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "ctrl_topk2_out_def": {
+                "max_abs": 0.000556,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "ctrl_topk2_out_virt": {
+                "max_abs": 0.000556,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "topk1_in_def": {
+                "max_abs": 0.000365,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "topk1_in_virt": {
+                "max_abs": 0.000365,
+                "mismatched": 0,
+                "total": 128,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true
+              },
+              "mixed_in_def": {
+                "max_abs": 0.000434,
+                "mismatched": 0,
+                "total": 192,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true,
+                "base_tok_max_abs": 0.000144
+              },
+              "mixed_in_virt": {
+                "max_abs": 0.000434,
+                "mismatched": 0,
+                "total": 192,
+                "pct": 0.0,
+                "tol": 0.002,
+                "pass": true,
+                "base_tok_max_abs": 0.000144
+              }
+            }
+          },
+          "marlin_guard": {
+            "raised_not_implemented": true,
+            "msg": "Marlin MoE with LoRA does not support apply_router_weight_on_input=True."
+          }
+        }
+      },
+      "latency": {
+        "dtype": "fp16",
+        "default": {
+          "1": {
+            "b": 2378.14,
+            "a": 2474.61,
+            "d_us": 96.47,
+            "d_pct": 4.06,
+            "b_r": [
+              2508.7,
+              2229.17
+            ],
+            "a_r": [
+              2628.91,
+              2010.32
+            ]
+          },
+          "2": {
+            "b": 2984.82,
+            "a": 2875.22,
+            "d_us": -109.6,
+            "d_pct": -3.67,
+            "b_r": [
+              2992.94,
+              2849.86
+            ],
+            "a_r": [
+              2979.04,
+              2768.24
+            ]
+          },
+          "4": {
+            "b": 3498.95,
+            "a": 3362.38,
+            "d_us": -136.57,
+            "d_pct": -3.9,
+            "b_r": [
+              3643.3,
+              3351.33
+            ],
+            "a_r": [
+              3352.34,
+              3372.42
+            ]
+          },
+          "8": {
+            "b": 5960.03,
+            "a": 5999.57,
+            "d_us": 39.54,
+            "d_pct": 0.66,
+            "b_r": [
+              5960.43,
+              5959.63
+            ],
+            "a_r": [
+              6037.41,
+              5961.73
+            ]
+          },
+          "16": {
+            "b": 7757.7,
+            "a": 7870.09,
+            "d_us": 112.39,
+            "d_pct": 1.45,
+            "b_r": [
+              7768.06,
+              7747.34
+            ],
+            "a_r": [
+              7905.02,
+              7743.55
+            ]
+          },
+          "32": {
+            "b": 14592.29,
+            "a": 14582.48,
+            "d_us": -9.81,
+            "d_pct": -0.07,
+            "b_r": [
+              14671.18,
+              14581.76
+            ],
+            "a_r": [
+              14671.09,
+              14569.52
+            ]
+          },
+          "64": {
+            "b": 14795.83,
+            "a": 14733.16,
+            "d_us": -62.67,
+            "d_pct": -0.42,
+            "b_r": [
+              14853.81,
+              14723.02
+            ],
+            "a_r": [
+              14743.76,
+              14724.59
+            ]
+          },
+          "128": {
+            "b": 14968.22,
+            "a": 14820.01,
+            "d_us": -148.21,
+            "d_pct": -0.99,
+            "b_r": [
+              15110.78,
+              14795.68
+            ],
+            "a_r": [
+              14819.31,
+              14837.1
+            ]
+          }
+        },
+        "virtual": {
+          "1": {
+            "b": 2033.67,
+            "a": 1547.16,
+            "d_us": -486.51,
+            "d_pct": -23.92,
+            "b_r": [
+              2212.78,
+              2028.98
+            ],
+            "a_r": [
+              1518.3,
+              1551.82
+            ]
+          },
+          "2": {
+            "b": 2261.11,
+            "a": 2289.74,
+            "d_us": 28.63,
+            "d_pct": 1.27,
+            "b_r": [
+              2258.74,
+              2281.04
+            ],
+            "a_r": [
+              2309.12,
+              2270.72
+            ]
+          },
+          "4": {
+            "b": 3341.69,
+            "a": 3378.26,
+            "d_us": 36.57,
+            "d_pct": 1.09,
+            "b_r": [
+              3280.93,
+              3342.34
+            ],
+            "a_r": [
+              3381.33,
+              3375.18
+            ]
+          },
+          "8": {
+            "b": 5910.36,
+            "a": 6007.27,
+            "d_us": 96.91,
+            "d_pct": 1.64,
+            "b_r": [
+              5802.77,
+              6017.95
+            ],
+            "a_r": [
+              6029.31,
+              5985.22
+            ]
+          },
+          "16": {
+            "b": 7744.46,
+            "a": 7867.35,
+            "d_us": 122.89,
+            "d_pct": 1.59,
+            "b_r": [
+              7584.59,
+              7760.82
+            ],
+            "a_r": [
+              7868.77,
+              7737.42
+            ]
+          },
+          "32": {
+            "b": 14489.74,
+            "a": 14456.35,
+            "d_us": -33.39,
+            "d_pct": -0.23,
+            "b_r": [
+              14660.82,
+              14436.62
+            ],
+            "a_r": [
+              14479.84,
+              14443.49
+            ]
+          },
+          "64": {
+            "b": 14926.21,
+            "a": 14774.15,
+            "d_us": -152.06,
+            "d_pct": -1.02,
+            "b_r": [
+              15081.52,
+              14762.42
+            ],
+            "a_r": [
+              14840.66,
+              14757.06
+            ]
+          },
+          "128": {
+            "b": 15151.38,
+            "a": 15032.53,
+            "d_us": -118.85,
+            "d_pct": -0.78,
+            "b_r": [
+              15147.14,
+              15221.81
+            ],
+            "a_r": [
+              15031.71,
+              15050.26
+            ]
+          }
+        }
+      },
+      "profiler": {
+        "before": {
+          "default": {
+            "8": {
+              "stages": {
+                "align_routing_us": 14.18,
+                "base_gate_up_us": 4144.75,
+                "lora_align_overhead_us": 3.54,
+                "lora_gu_shrink_us": 271.1,
+                "lora_gu_expand_us": 57.7,
+                "activation_us": 1.71,
+                "base_down_us": 2074.1,
+                "lora_down_shrink_us": 135.25,
+                "lora_down_expand_us": 50.11,
+                "combine_other_us": 2.66
+              },
+              "total_cuda_us": 6754.9,
+              "kernel_launches": 14,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "_moe_align_small_numel_kernel",
+                  2.75
+                ],
+                [
+                  "",
+                  1.47
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.18
+                ],
+                [
+                  "moe_lora_align_block_size_small_batc",
+                  9.38
+                ],
+                [
+                  "fused_moe_kernel",
+                  4146.88
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.82
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  271.04
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  57.82
+                ],
+                [
+                  "act_and_mul_kernel",
+                  1.7
+                ],
+                [
+                  "fused_moe_kernel",
+                  2075.02
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.76
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  136.41
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  50.37
+                ],
+                [
+                  "{lambda",
+                  2.66
+                ]
+              ]
+            },
+            "32": {
+              "stages": {
+                "align_routing_us": 15.23,
+                "base_gate_up_us": 9182.22,
+                "lora_align_overhead_us": 3.42,
+                "lora_gu_shrink_us": 552.07,
+                "lora_gu_expand_us": 116.03,
+                "activation_us": 2.27,
+                "base_down_us": 4505.21,
+                "lora_down_shrink_us": 146.54,
+                "lora_down_expand_us": 96.03,
+                "combine_other_us": 3.09
+              },
+              "total_cuda_us": 14622.82,
+              "kernel_launches": 14,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "moe_align_single_cta_kernel",
+                  3.26
+                ],
+                [
+                  "",
+                  1.5
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.41
+                ],
+                [
+                  "moe_lora_align_block_size_small_batc",
+                  11.17
+                ],
+                [
+                  "fused_moe_kernel",
+                  9158.2
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.89
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  628.99
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  131.58
+                ],
+                [
+                  "act_and_mul_kernel",
+                  2.56
+                ],
+                [
+                  "fused_moe_kernel",
+                  4445.63
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.92
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  168.58
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  110.75
+                ],
+                [
+                  "{lambda",
+                  3.3
+                ]
+              ]
+            }
+          },
+          "virtual": {
+            "8": {
+              "stages": {
+                "align_routing_us": 2.75,
+                "base_gate_up_us": 4090.24,
+                "lora_align_overhead_us": 7.98,
+                "lora_gu_shrink_us": 80.78,
+                "lora_gu_expand_us": 138.22,
+                "activation_us": 1.7,
+                "base_down_us": 2047.17,
+                "lora_down_shrink_us": 22.66,
+                "lora_down_expand_us": 139.07,
+                "combine_other_us": 2.67
+              },
+              "total_cuda_us": 6533.19,
+              "kernel_launches": 13,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "_moe_align_small_numel_kernel",
+                  2.62
+                ],
+                [
+                  "fused_moe_kernel",
+                  4169.24
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.79
+                ],
+                [
+                  "_fused_virtual_topk_ids_kernel",
+                  2.34
+                ],
+                [
+                  "_moe_align_small_numel_kernel",
+                  2.24
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  82.27
+                ],
+                [
+                  "fused_moe_kernel",
+                  140.93
+                ],
+                [
+                  "act_and_mul_kernel",
+                  1.76
+                ],
+                [
+                  "fused_moe_kernel",
+                  2087.05
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.73
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  23.07
+                ],
+                [
+                  "fused_moe_kernel",
+                  141.73
+                ],
+                [
+                  "{lambda",
+                  2.69
+                ]
+              ]
+            },
+            "32": {
+              "stages": {
+                "align_routing_us": 2.98,
+                "base_gate_up_us": 9181.37,
+                "lora_align_overhead_us": 7.97,
+                "lora_gu_shrink_us": 198.29,
+                "lora_gu_expand_us": 307.45,
+                "activation_us": 1.95,
+                "base_down_us": 4489.7,
+                "lora_down_shrink_us": 54.75,
+                "lora_down_expand_us": 303.97,
+                "combine_other_us": 2.91
+              },
+              "total_cuda_us": 14561.11,
+              "kernel_launches": 13,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "moe_align_single_cta_kernel",
+                  3.26
+                ],
+                [
+                  "fused_moe_kernel",
+                  9145.01
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.89
+                ],
+                [
+                  "_fused_virtual_topk_ids_kernel",
+                  2.62
+                ],
+                [
+                  "moe_align_single_cta_kernel",
+                  2.5
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  224.74
+                ],
+                [
+                  "fused_moe_kernel",
+                  350.34
+                ],
+                [
+                  "act_and_mul_kernel",
+                  2.24
+                ],
+                [
+                  "fused_moe_kernel",
+                  4459.45
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.86
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  63.26
+                ],
+                [
+                  "fused_moe_kernel",
+                  351.58
+                ],
+                [
+                  "{lambda",
+                  3.49
+                ]
+              ]
+            }
+          }
+        },
+        "after": {
+          "default": {
+            "8": {
+              "stages": {
+                "align_routing_us": 31.5,
+                "base_gate_up_us": 9979.97,
+                "lora_align_overhead_us": 6.59,
+                "lora_gu_shrink_us": 652.01,
+                "lora_gu_expand_us": 141.58,
+                "activation_us": 3.74,
+                "base_down_us": 4993.58,
+                "lora_down_shrink_us": 330.72,
+                "lora_down_expand_us": 110.59,
+                "combine_other_us": 5.9
+              },
+              "total_cuda_us": 16258.64,
+              "kernel_launches": 14,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "_moe_align_small_numel_kernel",
+                  5.92
+                ],
+                [
+                  "",
+                  2.85
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  2.62
+                ],
+                [
+                  "moe_lora_align_block_size_small_batc",
+                  23.1
+                ],
+                [
+                  "fused_moe_kernel",
+                  10747.58
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  3.52
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  701.27
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  155.97
+                ],
+                [
+                  "act_and_mul_kernel",
+                  4.0
+                ],
+                [
+                  "fused_moe_kernel",
+                  5377.55
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  3.39
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  355.52
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  120.35
+                ],
+                [
+                  "{lambda",
+                  6.27
+                ]
+              ]
+            },
+            "32": {
+              "stages": {
+                "align_routing_us": 14.77,
+                "base_gate_up_us": 9184.28,
+                "lora_align_overhead_us": 3.3,
+                "lora_gu_shrink_us": 533.53,
+                "lora_gu_expand_us": 114.96,
+                "activation_us": 2.19,
+                "base_down_us": 4510.1,
+                "lora_down_shrink_us": 141.65,
+                "lora_down_expand_us": 88.99,
+                "combine_other_us": 2.86
+              },
+              "total_cuda_us": 14602.0,
+              "kernel_launches": 14,
+              "gu_expand_launches": 1,
+              "kernels": [
+                [
+                  "moe_align_single_cta_kernel",
+                  4.7
+                ],
+                [
+                  "",
+                  2.21
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  2.11
+                ],
+                [
+                  "moe_lora_align_block_size_small_batc",
+                  16.51
+                ],
+                [
+                  "fused_moe_kernel",
+                  11486.8
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.92
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  649.02
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  139.55
+                ],
+                [
+                  "act_and_mul_kernel",
+                  2.66
+                ],
+                [
+                  "fused_moe_kernel",
+                  4423.8
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.92
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  173.25
+                ],
+                [
+                  "_fused_moe_lora_kernel",
+                  107.49
+                ],
+                [
+                  "{lambda",
+                  3.58
+                ]
+              ]
+            }
+          },
+          "virtual": {
+            "8": {
+              "stages": {
+                "align_routing_us": 2.34,
+                "base_gate_up_us": 4052.62,
+                "lora_align_overhead_us": 7.97,
+                "lora_gu_shrink_us": 80.02,
+                "lora_gu_expand_us": 140.09,
+                "activation_us": 1.7,
+                "base_down_us": 2027.71,
+                "lora_down_shrink_us": 22.64,
+                "lora_down_expand_us": 137.89,
+                "combine_other_us": 2.69
+              },
+              "total_cuda_us": 6475.58,
+              "kernel_launches": 14,
+              "gu_expand_launches": 2,
+              "kernels": [
+                [
+                  "_moe_align_small_numel_kernel",
+                  2.56
+                ],
+                [
+                  "fused_moe_kernel",
+                  4091.43
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.76
+                ],
+                [
+                  "_fused_virtual_topk_ids_kernel",
+                  2.3
+                ],
+                [
+                  "_moe_align_small_numel_kernel",
+                  2.21
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  80.54
+                ],
+                [
+                  "fused_moe_kernel",
+                  70.85
+                ],
+                [
+                  "fused_moe_kernel",
+                  70.59
+                ],
+                [
+                  "act_and_mul_kernel",
+                  1.7
+                ],
+                [
+                  "fused_moe_kernel",
+                  2046.77
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.73
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  22.62
+                ],
+                [
+                  "fused_moe_kernel",
+                  139.52
+                ],
+                [
+                  "{lambda",
+                  2.72
+                ]
+              ]
+            },
+            "32": {
+              "stages": {
+                "align_routing_us": 2.96,
+                "base_gate_up_us": 9197.9,
+                "lora_align_overhead_us": 7.97,
+                "lora_gu_shrink_us": 196.22,
+                "lora_gu_expand_us": 313.07,
+                "activation_us": 1.95,
+                "base_down_us": 4511.35,
+                "lora_down_shrink_us": 55.15,
+                "lora_down_expand_us": 309.05,
+                "combine_other_us": 2.96
+              },
+              "total_cuda_us": 14598.51,
+              "kernel_launches": 14,
+              "gu_expand_launches": 2,
+              "kernels": [
+                [
+                  "moe_align_single_cta_kernel",
+                  3.2
+                ],
+                [
+                  "fused_moe_kernel",
+                  9161.15
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.82
+                ],
+                [
+                  "_fused_virtual_topk_ids_kernel",
+                  2.56
+                ],
+                [
+                  "moe_align_single_cta_kernel",
+                  2.46
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  217.24
+                ],
+                [
+                  "fused_moe_kernel",
+                  173.66
+                ],
+                [
+                  "fused_moe_kernel",
+                  173.66
+                ],
+                [
+                  "act_and_mul_kernel",
+                  2.14
+                ],
+                [
+                  "fused_moe_kernel",
+                  4485.2
+                ],
+                [
+                  "vectorized_elementwise_kernel)",
+                  1.92
+                ],
+                [
+                  "_moe_lora_shrink_splitk_kernel",
+                  61.34
+                ],
+                [
+                  "fused_moe_kernel",
+                  342.49
+                ],
+                [
+                  "{lambda",
+                  3.33
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "L4": {
+      "status": "Connection lost in colab exec (0.78 CU)",
+      "rc": 1,
+      "cu": {
+        "before_cu": 2495.17,
+        "before_at_utc": "2026-12-28T17:26:48+00:00",
+        "after_cu": 2494.39,
+        "after_at_utc": "2026-12-28T17:46:49+00:00",
+        "drop_cu": 0.78
+      },
+      "reason": "RuntimeError: Connection was lost. inside colab exec before benchmark started; session terminated and verified empty."
+    },
+    "A100": {
+      "status": "Allocation refused (0.00 CU)",
+      "rc": 1,
+      "cu": {
+        "before_cu": 2494.16,
+        "after_cu": 2493.94,
+        "drop_cu": 0.0,
+        "observed_account_drop_cu": 0.22
+      },
+      "note": "Session never created; observed 0.22 CU account drop during window was delayed billing lag from prior session."
+    },
+    "H100": {
+      "status": "Allocation refused (0.00 CU)",
+      "rc": 1,
+      "cu": {
+        "before_cu": 2493.94,
+        "after_cu": 2493.94,
+        "drop_cu": 0.0,
+        "observed_account_drop_cu": 0.0
+      }
+    },
+    "G4": {
+      "status": "Allocation refused (0.00 CU)",
+      "rc": 1,
+      "cu": {
+        "before_cu": 2493.89,
+        "after_cu": 2493.89,
+        "drop_cu": 0.0,
+        "observed_account_drop_cu": 0.0
+      }
+    }
+  }
+}
