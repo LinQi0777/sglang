@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "pr": "sgl-project/sglang#62555",
+  "issue": "sgl-project/sglang#60578",
+  "base_commit": "0fa8dd9d11e0042beefa618d802f383151a270b9",
+  "head_commit": "6baaaf6e883b06ed9c4ca53f1865cdda5d0ea7ab",
+  "patched_tree": "c618aa1d86d5fb1d83727a449c7187551ce2d644",
+  "protocol": "Interleaved A1(Before)->B1(After)->B2(After)->A2(Before), fresh sglang.launch_server per arm, Qwen/Qwen3-0.6B, xgrammar==0.2.9, temperature=0, HF_HUB_OFFLINE=1",
+  "total_account_balance_drop_cu": 1.52,
+  "measured_cuda_skus": [
+    {
+      "sku": "L4",
+      "status": "measured",
+      "attempt": "r3",
+      "cu": {
+        "total_drop_cu": 0.74,
+        "attempts": {
+          "r1": {
+            "before_cu": 2494.39,
+            "after_cu": 2494.16,
+            "account_balance_drop_cu": 0.23
+          },
+          "r2": {
+            "before_cu": 2493.75,
+            "after_cu": 2493.65,
+            "account_balance_drop_cu": 0.1
+          },
+          "r3": {
+            "before_cu": 2493.5,
+            "after_cu": 2493.09,
+            "account_balance_drop_cu": 0.41
+          }
+        },
+        "before_cu": 2494.39,
+        "after_cu": 2493.09,
+        "account_balance_drop_cu": 0.74
+      },
+      "requested_gpu": "L4",
+      "env": {
+        "gpu_name": "NVIDIA L4",
+        "sm": "sm_89",
+        "cc": [
+          8,
+          9
+        ],
+        "vram_gib": 22.03,
+        "driver": "580.82.07",
+        "cuda": "13.0",
+        "torch": "2.14.1+cu130",
+        "xgrammar": "0.2.9",
+        "transformers": "5.19.0",
+        "python": "3.12.3",
+        "dtype": "bfloat16",
+        "backend_flags": [
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch"
+        ],
+        "base_commit": "0fa8dd9d11e0042beefa618d802f383151a270b9",
+        "patched_tree": "c618aa1d86d5fb1d83727a449c7187551ce2d644",
+        "model": "Qwen/Qwen3-0.6B",
+        "model_rev": "c1899de289a04d12100db370d81485cdf75e47ca"
+      },
+      "pytest": {
+        "before": {
+          "rc": 1,
+          "passed": 2,
+          "failed": 6,
+          "summary": "6 failed, 2 passed in 19.04s"
+        },
+        "after": {
+          "rc": 0,
+          "passed": 8,
+          "failed": 0,
+          "summary": "8 passed in 19.11s"
+        }
+      },
+      "isolated_probe": {
+        "before": {
+          "arm": "Before",
+          "repeats": 5,
+          "warm_hits": 200,
+          "backend_init_ms": 630.29,
+          "cold_compile_ms": {
+            "user_regex": 118.129,
+            "user_regex_dot": 325.553,
+            "user_ebnf": 131.688,
+            "whisper_internal": 16.083
+          },
+          "warm_lru_hit_us": {
+            "user_regex": 18.13,
+            "user_ebnf": 12.14,
+            "whisper_internal": 11.86
+          },
+          "fill_bitmask_us": 543.6,
+          "gpu_apply_bitmask_us": 120.0,
+          "accept_token_us": 11.38,
+          "qwen3_specials": {
+            "regex_nonl": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "regex_dot": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "ebnf_root": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "ebnf_lark": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            }
+          },
+          "whisper_isolation": null
+        },
+        "after": {
+          "arm": "After",
+          "repeats": 5,
+          "warm_hits": 200,
+          "backend_init_ms": 1376.74,
+          "cold_compile_ms": {
+            "user_regex": 125.146,
+            "user_regex_dot": 325.556,
+            "user_ebnf": 123.38,
+            "whisper_internal": 16.403
+          },
+          "warm_lru_hit_us": {
+            "user_regex": 18.1,
+            "user_ebnf": 11.78,
+            "whisper_internal": 11.51
+          },
+          "fill_bitmask_us": 547.2,
+          "gpu_apply_bitmask_us": 120.2,
+          "accept_token_us": 11.5,
+          "qwen3_specials": {
+            "regex_nonl": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "regex_dot": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "ebnf_root": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "ebnf_lark": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            }
+          },
+          "whisper_isolation": [
+            {
+              "timestamps": false,
+              "internal_hit": true,
+              "user_miss": true,
+              "ctrl_masked": true
+            },
+            {
+              "timestamps": true,
+              "internal_hit": true,
+              "user_miss": true,
+              "ctrl_masked": true
+            }
+          ]
+        }
+      },
+      "abba_summary": {
+        "before": {
+          "xg_valid": 0,
+          "xg_total": 18,
+          "premature": 18,
+          "normal_eos": 0,
+          "cold_ttft_ms": 130.62,
+          "warm_ttft_ms": 23.21,
+          "tpot_ms": 5.52
+        },
+        "after": {
+          "xg_valid": 18,
+          "xg_total": 18,
+          "premature": 0,
+          "normal_eos": 18,
+          "cold_ttft_ms": 153.69,
+          "warm_ttft_ms": 23.84,
+          "tpot_ms": 5.52
+        }
+      },
+      "abba_arms": {
+        "A1": {
+          "arm_id": "A1",
+          "arm": "Before",
+          "xg_valid": 0,
+          "xg_total": 9,
+          "premature": 9,
+          "normal_eos": 0,
+          "cold_ttft_ms": 125.8,
+          "warm_ttft_ms": 23.99,
+          "tpot_ms": 5.51,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            125.72,
+            125.8,
+            135.43
+          ],
+          "warm_raw_ttft": [
+            23.99,
+            24.24,
+            23.2
+          ],
+          "warm_raw_tpot": [
+            5.49,
+            5.53,
+            5.51
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "regex_dot": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "ebnf_root": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            }
+          }
+        },
+        "B1": {
+          "arm_id": "B1",
+          "arm": "After",
+          "xg_valid": 9,
+          "xg_total": 9,
+          "premature": 0,
+          "normal_eos": 9,
+          "cold_ttft_ms": 148.5,
+          "warm_ttft_ms": 23.76,
+          "tpot_ms": 5.51,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            185.07,
+            148.5,
+            146.18
+          ],
+          "warm_raw_ttft": [
+            23.76,
+            23.96,
+            23.57
+          ],
+          "warm_raw_tpot": [
+            5.49,
+            5.55,
+            5.51
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅</think>",
+              "len": 16,
+              "stop": 151643
+            },
+            "regex_dot": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>\n",
+              "len": 18,
+              "stop": 151643
+            },
+            "ebnf_root": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            }
+          }
+        },
+        "B2": {
+          "arm_id": "B2",
+          "arm": "After",
+          "xg_valid": 9,
+          "xg_total": 9,
+          "premature": 0,
+          "normal_eos": 9,
+          "cold_ttft_ms": 157.36,
+          "warm_ttft_ms": 23.92,
+          "tpot_ms": 5.53,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            183.65,
+            150.03,
+            157.36
+          ],
+          "warm_raw_ttft": [
+            24.15,
+            23.92,
+            23.69
+          ],
+          "warm_raw_tpot": [
+            5.5,
+            5.55,
+            5.53
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅</think>",
+              "len": 16,
+              "stop": 151643
+            },
+            "regex_dot": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>\n",
+              "len": 18,
+              "stop": 151643
+            },
+            "ebnf_root": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            }
+          }
+        },
+        "A2": {
+          "arm_id": "A2",
+          "arm": "Before",
+          "xg_valid": 0,
+          "xg_total": 9,
+          "premature": 9,
+          "normal_eos": 0,
+          "cold_ttft_ms": 142.42,
+          "warm_ttft_ms": 23.15,
+          "tpot_ms": 5.53,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            176.73,
+            119.74,
+            142.42
+          ],
+          "warm_raw_ttft": [
+            23.15,
+            23.22,
+            23.12
+          ],
+          "warm_raw_tpot": [
+            5.51,
+            5.56,
+            5.53
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "regex_dot": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "ebnf_root": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "T4",
+      "status": "measured",
+      "attempt": "r4",
+      "cu": {
+        "total_drop_cu": 0.78,
+        "attempts": {
+          "r1": {
+            "before_cu": 2493.89,
+            "after_cu": 2493.86,
+            "account_balance_drop_cu": 0.03
+          },
+          "r2": {
+            "before_cu": 2493.65,
+            "after_cu": 2493.54,
+            "account_balance_drop_cu": 0.11
+          },
+          "r3": {
+            "before_cu": 2493.09,
+            "after_cu": 2492.87,
+            "account_balance_drop_cu": 0.22
+          },
+          "r4": {
+            "before_cu": 2492.57,
+            "after_cu": 2492.15,
+            "account_balance_drop_cu": 0.42
+          }
+        },
+        "before_cu": 2493.89,
+        "after_cu": 2492.15,
+        "account_balance_drop_cu": 0.78
+      },
+      "requested_gpu": "T4",
+      "env": {
+        "gpu_name": "Tesla T4",
+        "sm": "sm_75",
+        "cc": [
+          7,
+          5
+        ],
+        "vram_gib": 14.56,
+        "driver": "580.82.07",
+        "cuda": "13.0",
+        "torch": "2.14.1+cu130",
+        "xgrammar": "0.2.9",
+        "transformers": "5.19.0",
+        "python": "3.12.3",
+        "dtype": "float16",
+        "backend_flags": [
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-prefill-cuda-graph"
+        ],
+        "base_commit": "0fa8dd9d11e0042beefa618d802f383151a270b9",
+        "patched_tree": "c618aa1d86d5fb1d83727a449c7187551ce2d644",
+        "model": "Qwen/Qwen3-0.6B",
+        "model_rev": "c1899de289a04d12100db370d81485cdf75e47ca"
+      },
+      "pytest": {
+        "before": {
+          "rc": 1,
+          "passed": 2,
+          "failed": 6,
+          "summary": "6 failed, 2 passed in 21.60s"
+        },
+        "after": {
+          "rc": 0,
+          "passed": 8,
+          "failed": 0,
+          "summary": "8 passed in 22.14s"
+        }
+      },
+      "isolated_probe": {
+        "before": {
+          "arm": "Before",
+          "repeats": 5,
+          "warm_hits": 200,
+          "backend_init_ms": 621.07,
+          "cold_compile_ms": {
+            "user_regex": 537.077,
+            "user_regex_dot": 1861.024,
+            "user_ebnf": 541.428,
+            "whisper_internal": 17.902
+          },
+          "warm_lru_hit_us": {
+            "user_regex": 18.31,
+            "user_ebnf": 10.94,
+            "whisper_internal": 10.62
+          },
+          "fill_bitmask_us": 592.55,
+          "gpu_apply_bitmask_us": 129.72,
+          "accept_token_us": 12.35,
+          "qwen3_specials": {
+            "regex_nonl": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "regex_dot": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "ebnf_root": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            },
+            "ebnf_lark": {
+              "after_paris_count": 14,
+              "after_paris_eos": true,
+              "after_paris_texas_count": 14,
+              "after_paris_texas_ids": [
+                151645,
+                151643,
+                151644,
+                151646,
+                151647,
+                151648,
+                151649,
+                151650,
+                151651,
+                151652,
+                151653,
+                151654,
+                151655,
+                151656
+              ]
+            }
+          },
+          "whisper_isolation": null
+        },
+        "after": {
+          "arm": "After",
+          "repeats": 5,
+          "warm_hits": 200,
+          "backend_init_ms": 1470.39,
+          "cold_compile_ms": {
+            "user_regex": 536.547,
+            "user_regex_dot": 1887.208,
+            "user_ebnf": 562.519,
+            "whisper_internal": 17.68
+          },
+          "warm_lru_hit_us": {
+            "user_regex": 18.29,
+            "user_ebnf": 11.9,
+            "whisper_internal": 11.59
+          },
+          "fill_bitmask_us": 526.36,
+          "gpu_apply_bitmask_us": 129.85,
+          "accept_token_us": 12.28,
+          "qwen3_specials": {
+            "regex_nonl": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "regex_dot": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "ebnf_root": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            },
+            "ebnf_lark": {
+              "after_paris_count": 0,
+              "after_paris_eos": false,
+              "after_paris_texas_count": 1,
+              "after_paris_texas_ids": [
+                151645
+              ]
+            }
+          },
+          "whisper_isolation": [
+            {
+              "timestamps": false,
+              "internal_hit": true,
+              "user_miss": true,
+              "ctrl_masked": true
+            },
+            {
+              "timestamps": true,
+              "internal_hit": true,
+              "user_miss": true,
+              "ctrl_masked": true
+            }
+          ]
+        }
+      },
+      "abba_summary": {
+        "before": {
+          "xg_valid": 0,
+          "xg_total": 18,
+          "premature": 18,
+          "normal_eos": 0,
+          "cold_ttft_ms": 645.83,
+          "warm_ttft_ms": 55.06,
+          "tpot_ms": 6.55
+        },
+        "after": {
+          "xg_valid": 18,
+          "xg_total": 18,
+          "premature": 0,
+          "normal_eos": 18,
+          "cold_ttft_ms": 672.81,
+          "warm_ttft_ms": 54.06,
+          "tpot_ms": 6.56
+        }
+      },
+      "abba_arms": {
+        "A1": {
+          "arm_id": "A1",
+          "arm": "Before",
+          "xg_valid": 0,
+          "xg_total": 9,
+          "premature": 9,
+          "normal_eos": 0,
+          "cold_ttft_ms": 627.7,
+          "warm_ttft_ms": 55.75,
+          "tpot_ms": 6.55,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            541.5,
+            627.7,
+            706.42
+          ],
+          "warm_raw_ttft": [
+            54.71,
+            55.75,
+            57.35
+          ],
+          "warm_raw_tpot": [
+            6.54,
+            6.56,
+            6.55
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "regex_dot": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "ebnf_root": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            }
+          }
+        },
+        "B1": {
+          "arm_id": "B1",
+          "arm": "After",
+          "xg_valid": 9,
+          "xg_total": 9,
+          "premature": 0,
+          "normal_eos": 9,
+          "cold_ttft_ms": 659.92,
+          "warm_ttft_ms": 55.28,
+          "tpot_ms": 6.56,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            659.92,
+            603.3,
+            726.02
+          ],
+          "warm_raw_ttft": [
+            57.2,
+            55.28,
+            52.33
+          ],
+          "warm_raw_tpot": [
+            6.54,
+            6.56,
+            6.58
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            },
+            "regex_dot": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>\n",
+              "len": 18,
+              "stop": 151643
+            },
+            "ebnf_root": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            }
+          }
+        },
+        "B2": {
+          "arm_id": "B2",
+          "arm": "After",
+          "xg_valid": 9,
+          "xg_total": 9,
+          "premature": 0,
+          "normal_eos": 9,
+          "cold_ttft_ms": 685.7,
+          "warm_ttft_ms": 53.61,
+          "tpot_ms": 6.56,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            685.7,
+            627.53,
+            721.44
+          ],
+          "warm_raw_ttft": [
+            52.08,
+            53.61,
+            54.51
+          ],
+          "warm_raw_tpot": [
+            6.56,
+            6.56,
+            6.58
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            },
+            "regex_dot": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>\n",
+              "len": 18,
+              "stop": 151643
+            },
+            "ebnf_root": {
+              "valid": 3,
+              "total": 3,
+              "premature": 0,
+              "sample": "Paris. ✅.</think>",
+              "len": 17,
+              "stop": 151643
+            }
+          }
+        },
+        "A2": {
+          "arm_id": "A2",
+          "arm": "Before",
+          "xg_valid": 0,
+          "xg_total": 9,
+          "premature": 9,
+          "normal_eos": 0,
+          "cold_ttft_ms": 663.95,
+          "warm_ttft_ms": 55.0,
+          "tpot_ms": 6.55,
+          "warm_tokens": [
+            64,
+            64,
+            64
+          ],
+          "cold_raw": [
+            1220.75,
+            616.67,
+            663.95
+          ],
+          "warm_raw_ttft": [
+            53.05,
+            55.13,
+            55.0
+          ],
+          "warm_raw_tpot": [
+            6.53,
+            6.57,
+            6.55
+          ],
+          "specs": {
+            "regex_nonl": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "regex_dot": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            },
+            "ebnf_root": {
+              "valid": 0,
+              "total": 3,
+              "premature": 3,
+              "sample": "Paris",
+              "len": 5,
+              "stop": 151645
+            }
+          }
+        }
+      }
+    }
+  ],
+  "refused_skus": [
+    {
+      "sku": "A100",
+      "status": "allocation_refused",
+      "account_balance_drop_cu": 0.0,
+      "before_cu": 2493.94,
+      "after_cu": 2493.94,
+      "note": "Allocation refused (0.00 CU)"
+    },
+    {
+      "sku": "H100",
+      "status": "allocation_refused",
+      "account_balance_drop_cu": 0.0,
+      "before_cu": 2493.94,
+      "after_cu": 2493.94,
+      "note": "Allocation refused (0.00 CU)"
+    },
+    {
+      "sku": "G4",
+      "status": "allocation_refused",
+      "account_balance_drop_cu": 0.0,
+      "before_cu": 2493.89,
+      "after_cu": 2493.89,
+      "note": "Allocation refused (0.00 CU)"
+    }
+  ],
+  "failed_skus": [],
+  "verified_mlx_baseline": {
+    "sku": "Apple M5 Max (MLX)",
+    "status": "verified_local_mlx",
+    "env": {
+      "gpu_name": "Apple M5 Max",
+      "backend": "MLX (mps, --mlx-enable-sampling)",
+      "python": "3.12.13",
+      "torch": "2.13.0",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "transformers": "5.19.0",
+      "xgrammar": "0.2.9",
+      "dtype": "float16",
+      "model": "Qwen/Qwen3-0.6B",
+      "model_rev": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "base_commit": "2afc2d555731b1acc7a320aac1ed046d6cd23b51",
+      "head_commit": "2424202a50572af2214b68558c04aebf03f6cbcd"
+    },
+    "special_ids_after_paris": {
+      "before": 14,
+      "after": 0
+    },
+    "special_ids_after_paris_texas": {
+      "before": 14,
+      "after": 1,
+      "ids_after": [
+        151645
+      ]
+    },
+    "compliance": {
+      "patterns": [
+        "[^\\n]{12,}",
+        ".{12,40}"
+      ],
+      "trials_per_pattern": 3,
+      "before_valid": 0,
+      "before_total": 6,
+      "after_valid": 6,
+      "after_total": 6,
+      "before_premature": 6,
+      "after_premature": 0
+    },
+    "serving_timings": {
+      "cold_ttft_ms": null,
+      "warm_ttft_ms": null,
+      "tpot_ms": null,
+      "note": "Compliance-only local repro; latency not timed"
+    }
+  }
+}
